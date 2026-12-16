@@ -1,0 +1,20 @@
+name: V16 Momentum Scan
+on:
+  schedule:
+    - cron: '50 3 * * 1-5'
+    - cron: '30 5 * * 1-5'
+    - cron: '0 8 * * 1-5'
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python v16_momentum.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
