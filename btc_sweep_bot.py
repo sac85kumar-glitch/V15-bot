@@ -2,9 +2,10 @@ import json, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-url = "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=60"
+url = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=15"
 data = json.load(urllib.request.urlopen(url))
-c = [[float(x[1]), float(x[2]), float(x[3]), float(x[4])] for x in data[:-1]]
+rows = list(data["result"].values())[0]
+c = [[float(x[1]), float(x[2]), float(x[3]), float(x[4])] for x in rows[:-1]]
 o, h, l, close = c[-1]
 
 now = datetime.now(ZoneInfo("Asia/Kolkata"))
