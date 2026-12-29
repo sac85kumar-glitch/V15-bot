@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 
 def send(msg):
     t = "9111576775:AAFFBzTgXocG3L4pXnt_hHUclR9hnLGhLBE"
-    i = os.getenv("7549406203")
+    i = "7549406203"
     data = urllib.parse.urlencode({"chat_id": i, "text": msg}).encode()
     r = urllib.request.urlopen(f"https://api.telegram.org/bot{t}/sendMessage", data=data, timeout=20)
     print("Telegram:", r.status, r.read().decode())
