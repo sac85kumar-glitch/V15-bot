@@ -9,7 +9,7 @@ def send(msg):
     r = urllib.request.urlopen(f"https://api.telegram.org/bot{t}/sendMessage", data=data, timeout=20)
     print("Telegram:", r.status, r.read().decode())
 
-url = "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=50"
+url = "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=50"
 d = json.loads(urllib.request.urlopen(url, timeout=20).read())
 c = [[float(x[1]), float(x[2]), float(x[3]), float(x[4])] for x in d]
 o, close = c[-1][0], c[-1][3]
